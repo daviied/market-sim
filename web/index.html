@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Market Sim</title>
+<meta name="theme-color" content="#14213d">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/vendor/codemirror.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="demo" class="demo" hidden>Demo data: these prices are simulated, not real.</div>
+<header id="top"></header>
+<div id="clock"></div>
+<div class="shell">
+  <nav id="nav" aria-label="Sections"></nav>
+  <main id="view"></main>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/vendor/lightweight-charts.js"></script>
+<script src="/vendor/codemirror.js"></script>
+<script src="/vendor/cm-python.js"></script>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

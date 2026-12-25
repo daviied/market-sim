@@ -1,0 +1,37 @@
+# CasaOS: App Store -> Custom Install -> Import. Paste this file and change APP_PASSWORD.
+name: market-sim
+services:
+  market-sim:
+    image: ghcr.io/daviied/market-sim:latest
+    container_name: market-sim
+    restart: unless-stopped
+    ports:
+      - "3020:3000"
+    environment:
+      APP_PASSWORD: "change-me"     # login; also necessary for Python bots in the app
+      ALPACA_KEY_ID: ""             # optional: free Alpaca data key (or set it in Settings)
+      ALPACA_SECRET_KEY: ""
+    volumes:
+      - /DATA/AppData/market-sim:/data
+    x-casaos:
+      ports:
+        - container: "3000"
+          description:
+            en_us: Web interface and API
+      volumes:
+        - container: /data
+          description:
+            en_us: Accounts and saved prices
+x-casaos:
+  architectures: [amd64, arm64]
+  main: market-sim
+  category: Finance
+  author: daviied
+  title:
+    en_us: Market Sim
+  description:
+    en_us: Trade the real stock market with fake money, live or in the past.
+  icon: https://raw.githubusercontent.com/daviied/market-sim/main/web/icons/icon-192.png
+  index: /
+  port_map: "3020"
+  scheme: http
